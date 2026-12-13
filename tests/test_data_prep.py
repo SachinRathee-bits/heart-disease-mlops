@@ -66,7 +66,7 @@ def test_summarize_missing_values():
 def test_prepare_splits_and_preprocessor_output():
     raw = _sample_raw_df()
     cleaned = clean_data(raw)
-    X_train, X_test, y_train, y_test = prepare_splits(cleaned, test_size=0.33, random_state=42)
+    X_train, X_test, y_train, _y_test = prepare_splits(cleaned, test_size=0.33, random_state=42)
     assert len(X_train) + len(X_test) == len(cleaned)
     assert len(y_train) == len(X_train)
 

@@ -1,11 +1,8 @@
-from contextlib import asynccontextmanager
 import logging
-import time
+from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import Response
-from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
-from pydantic import BaseModel, Field
+from fastapi import FastAPI
+from prometheus_client import Counter, Histogram
 
 from src.predict import HeartDiseasePredictor
 
