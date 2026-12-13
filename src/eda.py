@@ -153,8 +153,8 @@ def run_eda(out_dir: Path = Path("reports/eda")) -> dict:
     ]
 
     summary = {
-        "rows_after_cleaning": int(len(cleaned_df)),
-        "columns_after_cleaning": int(len(cleaned_df.columns)),
+        "rows_after_cleaning": len(cleaned_df),
+        "columns_after_cleaning": len(cleaned_df.columns),
         "target_counts": {str(k): int(v) for k, v in cleaned_df[TARGET_COL].value_counts().items()},
         "missing_before_imputation": missing_summary.to_dict(orient="index"),
         "generated_plots": generated_files,
