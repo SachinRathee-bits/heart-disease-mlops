@@ -1,0 +1,23 @@
+artifact_path: file:C:/GitHub/heart-disease-mlops/mlruns/1/models/m-efdd01a9cf7345afa8f86242cb458107/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.14
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: pickle
+    sklearn_version: 1.9.0
+    skops_trusted_types: null
+mlflow_version: 3.14.0
+model_id: m-efdd01a9cf7345afa8f86242cb458107
+model_size_bytes: 128506
+model_uuid: m-efdd01a9cf7345afa8f86242cb458107
+prompts: null
+run_id: 1170cdcd5cc9435eaa33a01f793988ec
+utc_time_created: '2026-12-13 09:00:55.105656'

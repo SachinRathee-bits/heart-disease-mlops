@@ -1,0 +1,25 @@
+{
+  "rows_after_cleaning": 303,
+  "columns_after_cleaning": 14,
+  "target_counts": {
+    "0": 164,
+    "1": 139
+  },
+  "missing_before_imputation": {
+    "ca": {
+      "missing_count": 4,
+      "missing_pct": 1.32
+    },
+    "thal": {
+      "missing_count": 2,
+      "missing_pct": 0.66
+    }
+  },
+  "generated_plots": [
+    "reports\\eda\\class_balance.png",
+    "reports\\eda\\missing_values.png",
+    "reports\\eda\\numeric_histograms.png",
+    "reports\\eda\\correlation_heatmap.png",
+    "reports\\eda\\feature_relationships.png"
+  ]
+}

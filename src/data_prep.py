@@ -1,6 +1,5 @@
 import argparse
 from pathlib import Path
-from typing import Tuple
 
 import numpy as np
 import pandas as pd
@@ -186,7 +185,7 @@ def prepare_splits(
     df: pd.DataFrame,
     test_size: float = 0.2,
     random_state: int = 42,
-) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
     """Split cleaned dataframe into stratified train and test sets."""
     feature_cols = [c for c in BASE_NUMERIC_FEATURES + BASE_CATEGORICAL_FEATURES if c in df.columns]
     X = df[feature_cols]
@@ -215,7 +214,7 @@ def main() -> None:
     cleaned_df.to_csv(args.clean_out, index=False)
 
     missing_summary = summarize_missing_values(cleaned_df)
-    X_train, X_test, y_train, y_test = prepare_splits(cleaned_df)
+    X_train, X_test, _y_train, _y_test = prepare_splits(cleaned_df)
 
     pipeline = build_preprocessing_pipeline()
     X_train_transformed = pipeline.fit_transform(X_train)

@@ -1,7 +1,7 @@
 import argparse
 import json
 from pathlib import Path
-from typing import Any, Dict, Tuple
+from typing import Any
 
 import joblib
 import matplotlib.pyplot as plt
@@ -34,14 +34,13 @@ from src.data_prep import (
 )
 
 
-def get_model_candidates(random_state: int = 42) -> Dict[str, Tuple[Any, Dict[str, list]]]:
+def get_model_candidates(random_state: int = 42) -> dict[str, tuple[Any, dict[str, list]]]:
     """Define candidate classifiers and hyperparameter search spaces."""
-    candidates: Dict[str, Tuple[Any, Dict[str, list]]] = {
+    candidates: dict[str, tuple[Any, dict[str, list]]] = {
         "logistic_regression": (
             LogisticRegression(max_iter=1000, random_state=random_state),
             {
                 "classifier__C": [0.01, 0.1, 1.0, 10.0],
-                "classifier__penalty": ["l2"],
                 "classifier__solver": ["lbfgs"],
             },
         ),
@@ -77,7 +76,8 @@ def plot_roc_curve(y_true: pd.Series, y_prob: np.ndarray, model_name: str, out_p
     auc_score = roc_auc_score(y_true, y_prob)
 
     fig, ax = plt.subplots(figsize=(6, 5))
-    RocCurveDisplay(fpr=fpr, tpr=tpr, roc_auc=auc_score, estimator_name=model_name).plot(ax=ax)
+    disp = RocCurveDisplay(fpr=fpr, tpr=tpr, roc_auc=auc_score, name=model_name)
+    disp.plot(ax=ax)
     ax.plot([0, 1], [0, 1], linestyle="--", color="gray", label="Random Chance")
     ax.set_title(f"ROC Curve - {model_name}")
     ax.legend(loc="lower right")
@@ -106,7 +106,7 @@ def evaluate_pipeline(
     y_test: pd.Series,
     cv_splits: int = 5,
     random_state: int = 42,
-) -> Dict[str, float]:
+) -> dict[str, float]:
     """Compute cross-validation and test metrics."""
     cv = StratifiedKFold(n_splits=cv_splits, shuffle=True, random_state=random_state)
     cv_roc_auc = cross_val_score(pipeline, X_train, y_train, cv=cv, scoring="roc_auc", n_jobs=-1)
@@ -138,12 +138,15 @@ def train_and_log(
     artifacts_dir: Path = Path("reports/mlflow_artifacts"),
     n_iter: int = 10,
     random_state: int = 42,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Run hyperparameter tuning, MLflow logging, and save best model pipeline."""
     raw_df = download_dataset()
     cleaned_df = clean_data(raw_df)
     X_train, X_test, y_train, y_test = prepare_splits(cleaned_df, random_state=random_state)
 
+    # tracking_dir = (Path.cwd() / "mlruns").resolve()
+    # tracking_dir.mkdir(parents=True, exist_ok=True)
+    # mlflow.set_tracking_uri(tracking_dir.as_uri())
     mlflow.set_experiment(experiment_name)
     artifacts_dir.mkdir(parents=True, exist_ok=True)
     model_out.parent.mkdir(parents=True, exist_ok=True)
@@ -154,7 +157,7 @@ def train_and_log(
     best_score = -1.0
     best_model_name = ""
     best_pipeline: Pipeline | None = None
-    best_metrics: Dict[str, float] = {}
+    best_metrics: dict[str, float] = {}
 
     for model_name, (estimator, param_distributions) in candidates.items():
         preprocessor = build_preprocessing_pipeline()
@@ -202,7 +205,11 @@ def train_and_log(
 
             mlflow.log_artifact(str(roc_path), artifact_path="plots")
             mlflow.log_artifact(str(cm_path), artifact_path="plots")
-            mlflow.sklearn.log_model(tuned_pipeline, artifact_path="model")
+            mlflow.sklearn.log_model(
+                tuned_pipeline,
+                name="model",
+                serialization_format="pickle",
+            )
 
             print(
                 f"[{model_name}] CV ROC-AUC: {metrics['cv_roc_auc_mean']:.4f} | "

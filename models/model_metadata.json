@@ -1,0 +1,14 @@
+{
+  "best_model_name": "random_forest",
+  "metrics": {
+    "cv_roc_auc_mean": 0.8983046743916308,
+    "cv_roc_auc_std": 0.023215785804617174,
+    "cv_accuracy_mean": 0.8097789115646258,
+    "test_accuracy": 0.9180327868852459,
+    "test_precision": 0.896551724137931,
+    "test_recall": 0.9285714285714286,
+    "test_f1": 0.9122807017543859,
+    "test_roc_auc": 0.9588744588744589
+  },
+  "model_path": "models\\model.joblib"
+}

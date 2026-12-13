@@ -1,0 +1,17 @@
+.git
+.github
+.pytest_cache
+.ruff_cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+mlruns/
+mlflow.db
+mlflow_ci.db
+data/raw/
+reports/
+notebooks/
+test-results.xml
